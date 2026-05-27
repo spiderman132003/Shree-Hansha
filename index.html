@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shree Hansha Accounts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f1f38;
+      --gold: #c8a84b;
+      --gold-light: #e8cc80;
+      --cream: #faf7f2;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --light-gray: #f3f0eb;
+      --border: #e2ddd4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(15,31,56,0.97);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 70px;
+      border-bottom: 1px solid rgba(200,168,75,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 3px;
+      font-weight: 500 !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 100px 6vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -80px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,168,75,0.08) 0%, transparent 70%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: 10%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,168,75,0.05) 0%, transparent 70%);
+    }
+
+    .hero-content { max-width: 680px; animation: fadeUp 0.9s ease both; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(200,168,75,0.12);
+      border: 1px solid rgba(200,168,75,0.3);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 2.4rem;
+      max-width: 540px;
+      font-weight: 300;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+    .hero-stats {
+      margin-top: 4rem;
+      display: flex; gap: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 2.5rem;
+      animation: fadeUp 1.1s ease both;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 0.3rem;
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 100px 6vw;
+      background: var(--cream);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 520px;
+      font-weight: 300;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1.5px solid var(--border);
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card:hover { background: var(--navy); }
+    .service-card:hover .service-icon { background: rgba(200,168,75,0.15); color: var(--gold); }
+    .service-card:hover .service-title { color: var(--white); }
+    .service-card:hover .service-desc { color: rgba(255,255,255,0.6); }
+    .service-card:hover .service-points li { color: rgba(255,255,255,0.55); }
+    .service-card:hover .service-points li::before { color: var(--gold); }
+
+    .service-icon {
+      width: 50px; height: 50px;
+      background: var(--light-gray);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.4rem;
+      transition: all 0.3s;
+    }
+
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.65;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    .service-points { list-style: none; }
+    .service-points li {
+      font-size: 0.83rem;
+      color: var(--gray);
+      padding: 0.3rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .service-points li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--gold);
+      transition: color 0.3s;
+    }
+
+    /* WHY US */
+    .why {
+      padding: 100px 6vw;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+    }
+
+    .why-text .section-title { color: var(--white); }
+    .why-text .section-sub { color: rgba(255,255,255,0.55); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.6rem;
+      border-radius: 4px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .why-card:hover { border-color: rgba(200,168,75,0.4); background: rgba(200,168,75,0.04); }
+
+    .why-card-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .why-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .why-card-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; font-weight: 300; }
+
+    /* PROCESS */
+    .process {
+      padding: 100px 6vw;
+      background: var(--light-gray);
+    }
+
+    .process-header { text-align: center; margin-bottom: 4rem; }
+    .process-header .section-sub { margin: 0 auto; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 12.5%; right: 12.5%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .process-step { text-align: center; padding: 0 1rem; }
+
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 auto 1.4rem;
+      position: relative; z-index: 1;
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .step-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+    /* CONTACT */
+    .contact {
+      padding: 100px 6vw;
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: start;
+    }
+
+    .contact-info {}
+    .contact-info .section-sub { margin-bottom: 2.5rem; }
+
+    .contact-detail {
+      display: flex; gap: 1rem;
+      margin-bottom: 1.4rem;
+      align-items: flex-start;
+    }
+    .contact-detail-icon {
+      width: 38px; height: 38px;
+      background: var(--navy);
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-text {}
+    .contact-detail-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray); margin-bottom: 0.2rem; }
+    .contact-detail-value { font-size: 0.95rem; color: var(--navy); font-weight: 400; }
+
+    .contact-form {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      padding: 2.5rem;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.8rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+
+    label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray); }
+
+    input, select, textarea {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); background: var(--white); }
+    textarea { resize: vertical; min-height: 110px; }
+
+    .submit-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 0.9rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: var(--gold); color: var(--navy); }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      padding: 3rem 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(200,168,75,0.15);
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .why { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .process-steps::before { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Shree Hansha <span>Accounts</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✦ Trusted Accounting Partner</div>
+    <h1>Financial Clarity.<br/>Handled with <span>Precision.</span></h1>
+    <p>Professional accounting, bookkeeping, tax & payroll services for individuals and businesses — delivered with 5+ years of hands-on expertise.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book a Free Consultation</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">Part-Time</div>
+        <div class="stat-label">Flexible Engagements</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Complete Accounting Solutions<br/>for Your Business</h2>
+  <p class="section-sub">From daily bookkeeping to tax compliance, we handle every financial detail so you can focus on growing your business.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📒</div>
+      <div class="service-title">Bookkeeping & Accounts</div>
+      <div class="service-desc">Accurate, up-to-date financial records maintained so your books are always in order.</div>
+      <ul class="service-points">
+        <li>Daily/monthly ledger maintenance</li>
+        <li>Accounts payable & receivable</li>
+        <li>Bank & invoice reconciliation</li>
+        <li>MIS reports & financial dashboards</li>
+        <li>Tally, QuickBooks, Zoho support</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧾</div>
+      <div class="service-title">Tax & GST Filing</div>
+      <div class="service-desc">Complete tax compliance — from GST returns to income tax filing — done right and on time.</div>
+      <ul class="service-points">
+        <li>GST registration & monthly returns</li>
+        <li>Income tax filing (individuals & firms)</li>
+        <li>TDS computation & filing</li>
+        <li>Tax planning & advisory</li>
+        <li>Notices & assessment handling</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💼</div>
+      <div class="service-title">Payroll & Compliance</div>
+      <div class="service-desc">End-to-end payroll processing and statutory compliance management for your team.</div>
+      <ul class="service-points">
+        <li>Monthly payroll processing</li>
+        <li>PF, ESI & professional tax filing</li>
+        <li>Payslip generation</li>
+        <li>Labour law compliance</li>
+        <li>Salary structure advisory</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-title">Financial Consulting</div>
+      <div class="service-desc">Strategic financial guidance tailored to help startups and small businesses grow confidently.</div>
+      <ul class="service-points">
+        <li>Part-time CFO/Controller services</li>
+        <li>Cash flow management</li>
+        <li>Budgeting & forecasting</li>
+        <li>Financial health check-ups</li>
+        <li>Internal audit support</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏦</div>
+      <div class="service-title">Business Setup Support</div>
+      <div class="service-desc">Get your finances structured right from day one with expert guidance on setup and compliance.</div>
+      <ul class="service-points">
+        <li>Company registration support</li>
+        <li>GST registration</li>
+        <li>Opening balance sheet setup</li>
+        <li>Accounting software onboarding</li>
+        <li>Chart of accounts setup</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📁</div>
+      <div class="service-title">Record Keeping & Filing</div>
+      <div class="service-desc">Organised, compliant document management and reporting so you're always audit-ready.</div>
+      <ul class="service-points">
+        <li>Document organisation & archiving</li>
+        <li>Annual return preparation</li>
+        <li>ROC filing assistance</li>
+        <li>Audit readiness support</li>
+        <li>Digital record maintenance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-text">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">Your Trusted Financial Partner</h2>
+    <p class="section-sub">We bring the expertise of a large firm with the personal attention of a dedicated partner — flexible, affordable, and always reliable.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-card-icon">🎯</div>
+      <div class="why-card-title">5+ Years Expertise</div>
+      <div class="why-card-desc">Deep accounting knowledge across industries and business sizes.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">⏱️</div>
+      <div class="why-card-title">Always On Time</div>
+      <div class="why-card-desc">Zero missed deadlines — your filings and reports delivered promptly.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">💰</div>
+      <div class="why-card-title">Affordable Rates</div>
+      <div class="why-card-desc">Part-time pricing without compromising on quality or accuracy.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🔒</div>
+      <div class="why-card-title">100% Confidential</div>
+      <div class="why-card-desc">Your financial data is handled with the highest level of privacy and security.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🌐</div>
+      <div class="why-card-title">Remote-Ready</div>
+      <div class="why-card-desc">Serve clients anywhere — fully equipped for remote collaboration.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🤝</div>
+      <div class="why-card-title">Personalised Service</div>
+      <div class="why-card-desc">Every client gets dedicated attention, not a ticket number.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Simple. Smooth. Stress-Free.</h2>
+    <p class="section-sub">Getting started takes just minutes — here's how we work together.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Free Consultation</div>
+      <div class="step-desc">Tell us about your business and accounting needs in a quick call or message.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Custom Proposal</div>
+      <div class="step-desc">We send a tailored scope of services and transparent pricing — no surprises.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Onboarding</div>
+      <div class="step-desc">We set up your books, tools, and processes so everything runs seamlessly.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Ongoing Support</div>
+      <div class="step-desc">Regular reporting, filings, and a responsive partner available when you need us.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's Talk About Your Books</h2>
+    <p class="section-sub">Whether you're a startup, a small business, or a freelancer — we're here to help. Reach out for a free, no-obligation consultation.</p>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">📧</div>
+      <div class="contact-detail-text">
+        <div class="contact-detail-label">Email</div>
+        <div class="contact-detail-value">shreehansha.accounts@gmail.com</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-icon">📞</div>
+      <div class="contact-detail-text">
+        <div class="contact-detail-label">Phone / WhatsApp</div>
+        <div class="contact-detail-value">+91 XXXXX XXXXX</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-icon">🕐</div>
+      <div class="contact-detail-text">
+        <div class="contact-detail-label">Availability</div>
+        <div class="contact-detail-value">Mon – Sat, 9 AM – 7 PM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-title">Send a Message</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="you@example.com"/>
+    </div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Bookkeeping & Accounts</option>
+        <option>Tax & GST Filing</option>
+        <option>Payroll & Compliance</option>
+        <option>Financial Consulting</option>
+        <option>Business Setup Support</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Tell us briefly about your business and what you need help with..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="alert('Thank you! We will get back to you shortly.')">Send Message →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Shree Hansha <span>Accounts</span></div>
+  <div class="footer-copy">© 2025 Shree Hansha Accounts. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
